@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lorem-advanced.pages.dev/sitemap.xml

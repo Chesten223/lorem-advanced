@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lorem Ipsum Generator — Advanced Dummy Text Tool</title>
+<meta name="description" content="Advanced lorem ipsum generator with multiple styles, configurable options, and instant copy. Generate classic Latin, business, tech, hipster, bacon, and zombie dummy text.">
+<meta name="keywords" content="lorem ipsum, dummy text, placeholder text, text generator, bacon ipsum, zombie ipsum">
+<meta property="og:title" content="Lorem Ipsum Generator — Advanced Dummy Text Tool">
+<meta property="og:description" content="Generate placeholder text in 6 styles with full control over paragraphs, sentences, words, headings, and lists.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lorem-advanced.pages.dev">
+<meta property="og:image" content="https://lorem-advanced.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lorem Ipsum Generator — Advanced Dummy Text Tool">
+<meta name="twitter:description" content="Generate placeholder text in 6 styles with full control.">
+<link rel="canonical" href="https://lorem-advanced.pages.dev">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Lorem Ipsum Generator — Advanced Dummy Text Tool",
+  "url": "https://lorem-advanced.pages.dev",
+  "description": "Advanced lorem ipsum generator with multiple styles, configurable options, and instant copy.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": ["6 text styles","Configurable paragraphs, sentences, words","HTML output with headings and lists","Presets saved locally"]
+}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;line-height:1.6;min-height:100vh}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:900px;margin:0 auto;padding:24px 16px}
+h1{font-size:2rem;font-weight:700;margin-bottom:4px;color:#f0f6fc}
+.subtitle{color:#8b949e;margin-bottom:24px;font-size:1.05rem}
+.panel{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px;margin-bottom:20px}
+.row{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.row label{font-size:.85rem;color:#8b949e;display:block;margin-bottom:4px}
+.row .field{flex:1;min-width:140px}
+input[type=number],select{background:#0d1117;border:1px solid #30363d;color:#c9d1d9;padding:8px 12px;border-radius:8px;width:100%;font-size:.95rem}
+input[type=number]:focus,select:focus{outline:none;border-color:#58a6ff}
+.toggle-row{display:flex;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toggle{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:.92rem}
+.toggle input[type=checkbox]{appearance:none;width:40px;height:22px;background:#30363d;border-radius:11px;position:relative;cursor:pointer;transition:.2s}
+.toggle input[type=checkbox]:checked{background:#238636}
+.toggle input[type=checkbox]::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:.2s}
+.toggle input[type=checkbox]:checked::after{left:21px}
+.btn{padding:10px 20px;border:none;border-radius:8px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.15s}
+.btn-primary{background:#238636;color:#fff}.btn-primary:hover{background:#2ea043}
+.btn-secondary{background:#30363d;color:#c9d1d9}.btn-secondary:hover{background:#484f58}
+.btn-danger{background:#da3633;color:#fff}.btn-danger:hover{background:#f85149}
+.btn-sm{padding:6px 14px;font-size:.82rem}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stats{display:flex;gap:20px;margin-bottom:14px;flex-wrap:wrap}
+.stat{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:10px 16px;text-align:center;min-width:100px}
+.stat .num{font-size:1.4rem;font-weight:700;color:#58a6ff}
+.stat .lbl{font-size:.75rem;color:#8b949e;text-transform:uppercase;letter-spacing:.5px}
+#output{background:#0d1117;border:1px solid #30363d;border-radius:8px;padding:20px;min-height:200px;max-height:500px;overflow-y:auto;font-size:.95rem;line-height:1.7}
+#output h1,#output h2,#output h3{color:#f0f6fc;margin:12px 0 6px}
+#output ul,#output ol{margin:8px 0 8px 24px}
+#output li{margin-bottom:4px}
+#output p{margin-bottom:10px}
+.preset-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.preset-tag{background:#1f6feb22;border:1px solid #1f6feb44;color:#58a6ff;padding:4px 12px;border-radius:20px;font-size:.82rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+.preset-tag:hover{background:#1f6feb33}
+.preset-tag .del{color:#f85149;font-weight:700;cursor:pointer;margin-left:2px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:40px 0}
+.feature-card{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:20px}
+.feature-card h3{font-size:1rem;color:#f0f6fc;margin-bottom:6px}
+.feature-card p{font-size:.88rem;color:#8b949e}
+.faq{margin:40px 0}
+.faq-item{background:#161b22;border:1px solid #30363d;border-radius:8px;margin-bottom:10px;overflow:hidden}
+.faq-q{padding:16px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;color:#f0f6fc}
+.faq-q::after{content:'+';font-size:1.2rem;color:#8b949e;transition:.2s}
+.faq-item.open .faq-q::after{content:'−'}
+.faq-a{padding:0 16px;max-height:0;overflow:hidden;color:#8b949e;font-size:.92rem;transition:.3s}
+.faq-item.open .faq-a{padding:12px 16px;max-height:300px}
+.email-widget{background:#161b22;border:1px solid #30363d;border-radius:12px;padding:24px;margin:40px 0;text-align:center}
+.email-widget h3{margin-bottom:8px;color:#f0f6fc}
+.email-widget p{color:#8b949e;margin-bottom:14px;font-size:.92rem}
+.email-form{display:flex;gap:10px;max-width:440px;margin:0 auto}
+.email-form input[type=email]{flex:1;background:#0d1117;border:1px solid #30363d;color:#c9d1d9;padding:10px 14px;border-radius:8px;font-size:.92rem}
+.email-form input[type=email]:focus{outline:none;border-color:#58a6ff}
+.cross-links{display:flex;gap:12px;flex-wrap:wrap;margin:30px 0}
+.cross-links a{background:#161b22;border:1px solid #30363d;padding:10px 16px;border-radius:8px;font-size:.88rem;color:#58a6ff}
+footer{text-align:center;color:#484f58;padding:30px 0;font-size:.82rem}
+.toast{position:fixed;bottom:24px;right:24px;background:#238636;color:#fff;padding:12px 20px;border-radius:8px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:99}
+.toast.show{opacity:1}
+.section-title{font-size:1.3rem;font-weight:600;color:#f0f6fc;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Lorem Ipsum Generator</h1>
+<p class="subtitle">Advanced Dummy Text Tool — Generate placeholder text in 6 styles with full control</p>
+
+<!-- Options Panel -->
+<div class="panel">
+<h2 class="section-title" style="margin-top:0">Options</h2>
+
+<div class="row">
+<div class="field">
+<label for="type">Text Style</label>
+<select id="type">
+<option value="classic">Classic Latin</option>
+<option value="business">Modern Business</option>
+<option value="tech">Tech Startup</option>
+<option value="hipster">Hipster</option>
+<option value="bacon">Bacon Ipsum</option>
+<option value="zombie">Zombie Ipsum</option>
+</select>
+</div>
+<div class="field">
+<label for="paragraphs">Paragraphs</label>
+<input type="number" id="paragraphs" value="3" min="1" max="50">
+</div>
+</div>
+
+<div class="row">
+<div class="field">
+<label for="sentMin">Sentences per paragraph (min)</label>
+<input type="number" id="sentMin" value="3" min="1" max="20">
+</div>
+<div class="field">
+<label for="sentMax">Sentences per paragraph (max)</label>
+<input type="number" id="sentMax" value="6" min="1" max="20">
+</div>
+</div>
+
+<div class="row">
+<div class="field">
+<label for="wordMin">Words per sentence (min)</label>
+<input type="number" id="wordMin" value="5" min="3" max="30">
+</div>
+<div class="field">
+<label for="wordMax">Words per sentence (max)</label>
+<input type="number" id="wordMax" value="15" min="3" max="40">
+</div>
+</div>
+
+<div class="toggle-row">
+<label class="toggle"><input type="checkbox" id="startLorem" checked>Start with "Lorem ipsum…"</label>
+<label class="toggle"><input type="checkbox" id="htmlTags" checked>Wrap in &lt;p&gt; tags</label>
+<label class="toggle"><input type="checkbox" id="headings">Include headings (h1–h3)</label>
+<label class="toggle"><input type="checkbox" id="lists">Include lists (ul/ol)</label>
+</div>
+
+<div class="btn-group">
+<button class="btn btn-primary" onclick="generate()">Generate</button>
+<button class="btn btn-secondary" onclick="copyPlain()">Copy Plain Text</button>
+<button class="btn btn-secondary" onclick="copyHTML()">Copy HTML</button>
+</div>
+
+<!-- Presets -->
+<div>
+<label style="font-size:.85rem;color:#8b949e;margin-bottom:6px;display:block">Presets</label>
+<div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;align-items:center">
+<input type="text" id="presetName" placeholder="Preset name" style="background:#0d1117;border:1px solid #30363d;color:#c9d1d9;padding:6px 12px;border-radius:6px;font-size:.85rem;width:160px">
+<button class="btn btn-sm btn-secondary" onclick="savePreset()">Save</button>
+</div>
+<div class="preset-bar" id="presetBar"></div>
+</div>
+</div>
+
+<!-- Stats -->
+<div class="stats">
+<div class="stat"><div class="num" id="wordCount">0</div><div class="lbl">Words</div></div>
+<div class="stat"><div class="num" id="charCount">0</div><div class="lbl">Characters</div></div>
+<div class="stat"><div class="num" id="paraCount">0</div><div class="lbl">Paragraphs</div></div>
+<div class="stat"><div class="num" id="sentCount">0</div><div class="lbl">Sentences</div></div>
+</div>
+
+<!-- Output -->
+<div id="output"></div>
+
+<!-- Features -->
+<div class="features">
+<div class="feature-card">
+<h3>6 Unique Styles</h3>
+<p>Classic Latin, Modern Business, Tech Startup, Hipster, Bacon Ipsum, and Zombie Ipsum — pick the vibe that fits your project.</p>
+</div>
+<div class="feature-card">
+<h3>Granular Control</h3>
+<p>Fine-tune paragraph count, sentence ranges, and word ranges to get exactly the length and structure you need.</p>
+</div>
+<div class="feature-card">
+<h3>Rich HTML Output</h3>
+<p>Optionally generate headings (h1–h3), ordered and unordered lists, and paragraph tags — ready to paste into your markup.</p>
+</div>
+<div class="feature-card">
+<h3>Preset System</h3>
+<p>Save your favorite configurations to localStorage. Name them, load them, delete them — your settings, always ready.</p>
+</div>
+</div>
+
+<!-- FAQ -->
+<div class="faq">
+<h2 class="section-title">Frequently Asked Questions</h2>
+<div class="faq-item" onclick="this.classList.toggle('open')">
+<div class="faq-q">What is Lorem Ipsum and why do designers use it?</div>
+<div class="faq-a">Lorem Ipsum is placeholder text derived from a 1st-century BC Latin work by Cicero. Designers and developers use it to fill layouts with realistic-looking text so they can evaluate visual hierarchy, spacing, and readability before real content is available.</div>
+</div>
+<div class="faq-item" onclick="this.classList.toggle('open')">
+<div class="faq-q">Can I use this generated text in commercial projects?</div>
+<div class="faq-a">Absolutely. All generated text is nonsensical placeholder content with no copyright restrictions. Use it freely in mockups, prototypes, client presentations, and production templates.</div>
+</div>
+<div class="faq-item" onclick="this.classList.toggle('open')">
+<div class="faq-q">What's the difference between the text styles?</div>
+<div class="faq-a">Classic Latin uses traditional lorem ipsum vocabulary. Modern Business uses corporate jargon. Tech Startup uses Silicon Valley buzzwords. Hipster uses artisanal/craft-themed words. Bacon Ipsum uses meat cuts and cooking terms. Zombie Ipsum uses horror and apocalyptic vocabulary.</div>
+</div>
+</div>
+
+<!-- Email Widget -->
+<div class="email-widget">
+<h3>Get Notified of Updates</h3>
+<p>We occasionally add new text styles and features. Drop your email to stay in the loop.</p>
+<div class="email-form">
+<input type="email" id="emailInput" placeholder="you@example.com">
+<button class="btn btn-primary btn-sm" onclick="subscribe()">Subscribe</button>
+</div>
+<div id="emailMsg" style="margin-top:10px;font-size:.85rem;color:#238636;display:none"></div>
+</div>
+
+<!-- Cross Links -->
+<div class="cross-links">
+<a href="https://lorem-ipsum.pages.dev">Basic Lorem Ipsum Generator</a>
+<a href="https://placeholder-img.pages.dev">Placeholder Image Tool</a>
+<a href="https://color-palette.pages.dev">Color Palette Generator</a>
+</div>
+
+<footer>Built with care &middot; No tracking &middot; No cookies &middot; Open source</footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const WORDS = {
+classic: ["lorem","ipsum","dolor","sit","amet","consectetur","adipiscing","elit","sed","do","eiusmod","tempor","incididunt","ut","labore","et","dolore","magna","aliqua","enim","ad","minim","veniam","quis","nostrud","exercitation","ullamco","laboris","nisi","aliquip","ex","ea","commodo","consequat","duis","aute","irure","in","reprehenderit","voluptate","velit","esse","cillum","fugiat","nulla","pariatur","excepteur","sint","occaecat","cupidatat","non","proident","sunt","culpa","qui","officia","deserunt","mollit","anim","id","est","laborum","ac","accumsan","arcu","at","auctor","augue","bibendum","blandit","condimentum","cras","curabitur","cursus","dapibus","diam","dictum","dignissim","donec","dui","efficitur","elementum","euismod","facilisis","faucibus","felis","fermentum","finibus","fringilla","fusce","gravida","habitant","hendrerit","iaculis","imperdiet","integer","interdum","justo","lacinia","lacus","laoreet","lectus","leo","libero","ligula","lobortis","luctus","maecenas","massa","mattis","mauris","maximus","metus","mi","morbi","nam","nec","neque","nibh","nunc","odio","orci","ornare","pellentesque","pharetra","phasellus","placerat","platea","porta","porttitor","posuere","praesent","pretium","proin","pulvinar","purus","quam","rhoncus","risus","rutrum","sagittis","sapien","scelerisque","semper","senectus","sollicitudin","suscipit","suspendisse","tellus","tincidunt","tortor","tristique","turpis","ultrices","ultricies","urna","varius","vehicula","vel","vestibulum","vitae","vivamus","viverra","volutpat","vulputate"],
+business: ["synergy","leverage","stakeholder","deliverable","roi","bandwidth","ecosystem","scalable","optimize","streamline","paradigm","pivot","disrupt","innovate","alignment","onboard","vertical","agile","baseline","benchmark","best_practice","blueprint","catalyst","core","competency","consolidate","corridor","delta","drill_down","enterprise","framework","granular","holistic","impact","initiative","key_performance","lander","milestone","momentum","nexus","omnichannel","pipeline","proactive","quick_win","roadmap","silo","spearhead","touchpoint","traction","value_proposition","wheelhouse","actionable","blockchain","cloud","data_driven","digital","emerging","frictionless","growth_hacking","hyperlocal","iterative","journey","kpi","lean","metric","next_gen","out_of_the_box","phased","results_driven","seamless","transform","unprecedented","win_win","yield","zeal","accelerate","beta","client_centric","deep_dive","execute","frontload","gamification","headline","incentivize","jargon","killer_feature","launchpad","monetize","normalize","open_ecosystem","pain_point","quantify","ramp_up","solution","thought_leader","upskill","value_chain","world_class"],
+tech: ["deploy","container","microservice","serverless","kubernetes","docker","api","endpoint","latency","throughput","scalable","cloud_native","devops","cicd","pipeline","infrastructure","terraform","lambda","function","runtime","node","cluster","orchestration","pod","namespace","ingress","egress","load_balancer","autoscaling","horizontal","vertical","shard","replica","event_driven","async","queue","pubsub","stream","batch","realtime","websocket","grpc","restful","graphql","schema","mutation","resolver","middleware","auth","oauth","token","jwt","encryption","hashing","salt","vault","secret","observability","monitor","log","trace","metric","dashboard","alert","incident","slo","sla","error_budget","deployment","rollback","blue_green","canary","feature_flag","ab_test","refactor","optimize","benchmark","profiler","flamegraph","heap","garbage_collector","thread","concurrency","mutex","semaphore","deadlock","race_condition","idempotent","stateless","circuit_breaker","retry","fallback","throttle","rate_limit","cache","invalidate","ttl","cdn","edge","wasm","webassembly","wasi","syscall","kernel","userspace","interrupt","scheduler","context_switch","page_fault","tlb","branch_predictor","speculative","out_of_order","simd","vectorize","parallelize","gpu","cuda","tensor","inference","latency","bandwidth","throughput"],
+hipster: ["artisanal","handcrafted","small_batch","locally_sourced","organic","cold_brew","kombucha","avocado_toast","craft_beer","pour_over","single_origin","fair_trade","vintage","thrifted","upcycled","sustainable","mindful","curated","bespoke","hand_poured","farm_to_table","fermented","sourdough","starter_culture","gluten_free","oat_milk","almond_latte","matcha","golden_latte","turmeric","acai","buddha_bowl","rainbow","kale","quinoa","farro","chia","hemp","cbd","adaptogen","crystal","sage","palosanto","journaling","intention","mantra","slow_living","minimalism","hygge","lagom","wabi_sabi","kinfolk","midcentury","scandinavian","terrazzo","macrame","weaving","ceramic","stoneware","linen","cotton","indigo","shibori","block_print","letterpress","screen_print","risograph","zine","analog","film","darkroom","polaroid","vinyl","cassette","lo_fi","ambient","synth","modular","pedal","reverb","delay","tape_echo","valhalla","plate","spring"],
+bacon: ["bacon","pancetta","prosciutto","guanciale","speck","lardo","tasso","ham","sausage","chorizo","salami","pepperoni","capicola","sobrasada","nduja","biltong","jerky","pork_belly","pork_shoulder","pork_loin","pork_chop","ribs","brisket","steak","filet_mignon","ribeye","t_bone","sirloin","flank","skirt","hanger","chuck","short_rib","osso_buco","shank","oxtail","sweetbread","tripe","confit","rillette","pate","terrines","mousse","saucisson","andouille","boudin","merguez","cervelat","landjager","mettwurst","braunschweiger","goetta","scrapple","spam","potted_meat","corned_beef","pastrami","smoked","cured","brined","rubbed","seared","grilled","roasted","braised","stewed","fried","deep_fried","beer_battered","maple_glazed","brown_sugar","cayenne","paprika","black_pepper","garlic","onion","mustard","honey","whiskey","bourbon","applewood","hickory","mesquite","cherry","pecan"],
+zombie: ["zombie","undead","ghoul","walker","rotter","biter","creep","crawler","shambler","stinker","lurker","rotter","brain","brains","flesh","entrails","viscera","blood","gore","apocalypse","outbreak","infection","pandemic","quarantine","quarantine_zone","safe_zone","bunker","barricade","fortification","stronghold","haven","colony","settlement","wasteland","ruins","desolation","aftermath","devastation","survivor","survival","scavenge","forage","ration","provisions","ammunition","weapon","melee","bladed","blunt","firearm","shotgun","rifle","pistol","crossbow","machete","katana","baseball_bat","crowbar","chainsaw","flamethrower","molotov","grenade","landmine","trap","perimeter","watchtower","spotlight","siren","horde","swarm","throng","mob","pack","wave","nest","hive","lair","graveyard","cemetery","mausoleum","crypt","coffin","casket","tomb","burial","exhume","reanimate","resurrect","decay","putrefy","maggot","worm","parasite","fungus","spore","infection","bite","scratch","fever","delirium","convulsion","mutation","abomination","atrocious","macabre","necrotic","festering","oozing"]
+};
+
+const LOREM_START = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. ";
+
+function rand(min,max){return Math.floor(Math.random()*(max-min+1))+min}
+function pick(arr){return arr[rand(0,arr.length-1)]}
+
+function genSentence(type,wMin,wMax){
+  const ws=WORDS[type];
+  const len=rand(wMin,wMax);
+  let s=[];
+  for(let i=0;i<len;i++) s.push(pick(ws));
+  s[0]=s[0].charAt(0).toUpperCase()+s[0].slice(1);
+  return s.join(" ").replace(/_/g," ")+".";
+}
+
+function genParagraph(type,sMin,sMax,wMin,wMax,startLorem){
+  const count=rand(sMin,sMax);
+  let sents=[];
+  for(let i=0;i<count;i++) sents.push(genSentence(type,wMin,wMax));
+  let text=sents.join(" ");
+  if(startLorem) text=LOREM_START+text;
+  return text;
+}
+
+function genHeading(type,wMin,wMax,level){
+  const ws=WORDS[type];
+  const len=rand(2,6);
+  let words=[];
+  for(let i=0;i<len;i++) words.push(pick(ws));
+  words[0]=words[0].charAt(0).toUpperCase()+words[0].slice(1);
+  return `<h${level}>${words.join(" ").replace(/_/g," ")}</h${level}>`;
+}
+
+function genList(type,wMin,wMax,ordered){
+  const ws=WORDS[type];
+  const items=rand(3,6);
+  let lis=[];
+  for(let i=0;i<items;i++){
+    const len=rand(3,8);
+    let words=[];
+    for(let j=0;j<len;j++) words.push(pick(ws));
+    words[0]=words[0].charAt(0).toUpperCase()+words[0].slice(1);
+    lis.push(`<li>${words.join(" ").replace(/_/g," ")}</li>`);
+  }
+  const tag=ordered?"ol":"ul";
+  return `<${tag}>${lis.join("")}</${tag}>`;
+}
+
+let lastHTML="",lastPlain="";
+
+function generate(){
+  const type=document.getElementById("type").value;
+  const pCount=parseInt(document.getElementById("paragraphs").value)||3;
+  const sMin=parseInt(document.getElementById("sentMin").value)||3;
+  const sMax=parseInt(document.getElementById("sentMax").value)||6;
+  const wMin=parseInt(document.getElementById("wordMin").value)||5;
+  const wMax=parseInt(document.getElementById("wordMax").value)||15;
+  const startL=document.getElementById("startLorem").checked;
+  const htmlT=document.getElementById("htmlTags").checked;
+  const headings=document.getElementById("headings").checked;
+  const lists=document.getElementById("lists").checked;
+
+  let htmlParts=[],plainParts=[];
+  for(let i=0;i<pCount;i++){
+    let text=genParagraph(type,sMin,sMax,wMin,wMax,startL&&i===0);
+    plainParts.push(text);
+    htmlParts.push(htmlT?`<p>${text}</p>`:text);
+    if(headings&&i<pCount-1&&rand(0,1)){
+      const level=rand(1,3);
+      const h=genHeading(type,wMin,wMax,level);
+      htmlParts.push(h);
+      plainParts.push(h.replace(/<[^>]+>/g,""));
+    }
+    if(lists&&rand(0,1)){
+      const ul=genList(type,wMin,wMax,false);
+      const ol=genList(type,wMin,wMax,true);
+      htmlParts.push(rand(0,1)?ul:ol);
+      plainParts.push((rand(0,1)?ul:ol).replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim());
+    }
+  }
+
+  lastHTML=htmlParts.join("\n");
+  lastPlain=plainParts.join("\n\n");
+
+  document.getElementById("output").innerHTML=lastHTML;
+
+  // Stats
+  const allText=plainParts.join(" ");
+  const words=allText.split(/\s+/).filter(Boolean);
+  document.getElementById("wordCount").textContent=words.length;
+  document.getElementById("charCount").textContent=allText.length;
+  document.getElementById("paraCount").textContent=pCount;
+  document.getElementById("sentCount").textContent=(allText.match(/\.\s/g)||[]).length+((allText.match(/\.$/)||[]).length);
+}
+
+function copyPlain(){
+  if(!lastPlain){generate()}
+  navigator.clipboard.writeText(lastPlain);
+  showToast("Plain text copied!");
+}
+
+function copyHTML(){
+  if(!lastHTML){generate()}
+  navigator.clipboard.writeText(lastHTML);
+  showToast("HTML copied!");
+}
+
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;t.classList.add("show");
+  setTimeout(()=>t.classList.remove("show"),2000);
+}
+
+function getPresets(){
+  try{return JSON.parse(localStorage.getItem("lorem_presets")||"[]")}catch{return[]}
+}
+
+function renderPresets(){
+  const bar=document.getElementById("presetBar");
+  bar.innerHTML="";
+  getPresets().forEach((p,i)=>{
+    const tag=document.createElement("div");
+    tag.className="preset-tag";
+    tag.innerHTML=`${p.name}<span class="del" onclick="event.stopPropagation();deletePreset(${i})">×</span>`;
+    tag.onclick=()=>loadPreset(i);
+    bar.appendChild(tag);
+  });
+}
+
+function savePreset(){
+  const name=document.getElementById("presetName").value.trim();
+  if(!name){showToast("Enter a preset name");return}
+  const preset={
+    name,
+    type:document.getElementById("type").value,
+    paragraphs:document.getElementById("paragraphs").value,
+    sentMin:document.getElementById("sentMin").value,
+    sentMax:document.getElementById("sentMax").value,
+    wordMin:document.getElementById("wordMin").value,
+    wordMax:document.getElementById("wordMax").value,
+    startLorem:document.getElementById("startLorem").checked,
+    htmlTags:document.getElementById("htmlTags").checked,
+    headings:document.getElementById("headings").checked,
+    lists:document.getElementById("lists").checked
+  };
+  const presets=getPresets();
+  presets.push(preset);
+  localStorage.setItem("lorem_presets",JSON.stringify(presets));
+  document.getElementById("presetName").value="";
+  renderPresets();
+  showToast("Preset saved!");
+}
+
+function loadPreset(i){
+  const p=getPresets()[i];if(!p)return;
+  document.getElementById("type").value=p.type;
+  document.getElementById("paragraphs").value=p.paragraphs;
+  document.getElementById("sentMin").value=p.sentMin;
+  document.getElementById("sentMax").value=p.sentMax;
+  document.getElementById("wordMin").value=p.wordMin;
+  document.getElementById("wordMax").value=p.wordMax;
+  document.getElementById("startLorem").checked=p.startLorem;
+  document.getElementById("htmlTags").checked=p.htmlTags;
+  document.getElementById("headings").checked=p.headings;
+  document.getElementById("lists").checked=p.lists;
+  generate();
+  showToast(`Loaded "${p.name}"`);
+}
+
+function deletePreset(i){
+  const presets=getPresets();
+  presets.splice(i,1);
+  localStorage.setItem("lorem_presets",JSON.stringify(presets));
+  renderPresets();
+  showToast("Preset deleted");
+}
+
+function subscribe(){
+  const email=document.getElementById("emailInput").value.trim();
+  if(!email||!email.includes("@")){showToast("Enter a valid email");return}
+  let subs=JSON.parse(localStorage.getItem("lorem_subs")||"[]");
+  if(!subs.includes(email)){subs.push(email);localStorage.setItem("lorem_subs",JSON.stringify(subs))}
+  const msg=document.getElementById("emailMsg");
+  msg.style.display="block";msg.textContent=`Thanks! ${email} is now subscribed.`;
+  document.getElementById("emailInput").value="";
+}
+
+// Init
+renderPresets();
+generate();
+</script>
+</body>
+</html>
